@@ -200,7 +200,7 @@
 })();
 
 
-// Progressive Levels & Phases (through Phase 8) for FRESCO AUTOCLAVE
+// Progressive Levels & Phases (through Phase 9) for FRESCO AUTOCLAVE
 (function () {
   const LEVELS = [
   {
@@ -437,6 +437,38 @@
         "tags": [
           "Sentry Patrol",
           "Noise Limit"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "LEVEL 5 – Mosaic Network",
+    "phases": [
+      {
+        "id": 9,
+        "title": "Phase 9: Pressure Control Stations",
+        "goal": "Activate multiple pressure control stations.",
+        "tip": "Click the glowing brass mosaic stations connected to the pipes. Active stations calm pressure drift and accelerate sterilization!",
+        "lanes": 2,
+        "traysTarget": 3,
+        "safeMin": 55,
+        "safeMax": 83,
+        "sterilizeRate": 16,
+        "coolRate": 5,
+        "startPressure": 35,
+        "baseDrift": 7.5,
+        "waveAmp": 3,
+        "waveFreq": 0.38,
+        "dryingTimer": 0,
+        "sentries": [],
+        "noiseMax": 100,
+        "stations": 2,
+        "stationDecay": 0,
+        "requireSimultaneous": false,
+        "tags": [
+          "Network",
+          "2 Stations"
         ]
       }
     ]
