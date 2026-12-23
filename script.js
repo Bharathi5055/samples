@@ -200,7 +200,7 @@
 })();
 
 
-// Progressive Levels & Phases (through Phase 4) for FRESCO AUTOCLAVE
+// Progressive Levels & Phases (through Phase 5) for FRESCO AUTOCLAVE
 (function () {
   const LEVELS = [
   {
@@ -311,6 +311,37 @@
         "tags": [
           "Dual Lane",
           "Tighter Band"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "LEVEL 3 – Drying Lime Pressure",
+    "phases": [
+      {
+        "id": 5,
+        "title": "Phase 5: Drying Lime Plaster",
+        "goal": "Manage pressure while lime plaster dries.",
+        "tip": "Fresh lime plaster dries continuously — watch the LIME timer at the top and the cracks creeping around the frame.",
+        "lanes": 1,
+        "traysTarget": 2,
+        "safeMin": 56,
+        "safeMax": 82,
+        "sterilizeRate": 20,
+        "coolRate": 5,
+        "startPressure": 40,
+        "baseDrift": 5.5,
+        "waveAmp": 3,
+        "waveFreq": 0.4,
+        "dryingTimer": 48,
+        "sentries": [],
+        "noiseMax": 100,
+        "stations": 0,
+        "requireSimultaneous": false,
+        "tags": [
+          "Lime Timer",
+          "1 Lane"
         ]
       }
     ]
