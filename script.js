@@ -200,7 +200,7 @@
 })();
 
 
-// Progressive Levels & Phases (through Phase 6) for FRESCO AUTOCLAVE
+// Progressive Levels & Phases (through Phase 7) for FRESCO AUTOCLAVE
 (function () {
   const LEVELS = [
   {
@@ -367,6 +367,44 @@
         "tags": [
           "Lime Timer",
           "Dual Lane"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "LEVEL 4 – Sentry Silence",
+    "phases": [
+      {
+        "id": 7,
+        "title": "Phase 7: Sentry Movement Patterns",
+        "goal": "Learn sentry movement patterns.",
+        "tip": "The brass sentry sweeps overhead with a listening cone. Quick VENT releases loud sound ripples — use quiet BLEED when it glides nearby.",
+        "lanes": 1,
+        "traysTarget": 2,
+        "safeMin": 54,
+        "safeMax": 84,
+        "sterilizeRate": 19,
+        "coolRate": 4,
+        "startPressure": 34,
+        "baseDrift": 4.5,
+        "waveAmp": 2,
+        "waveFreq": 0.35,
+        "dryingTimer": 0,
+        "sentries": [
+          {
+            "speed": 0.22,
+            "range": 0.26,
+            "phaseOffset": 0,
+            "yRatio": 0.14
+          }
+        ],
+        "noiseMax": 100,
+        "stations": 0,
+        "requireSimultaneous": false,
+        "tags": [
+          "Sentry Patrol",
+          "Stealth"
         ]
       }
     ]
