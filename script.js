@@ -200,7 +200,7 @@
 })();
 
 
-// Progressive Levels & Phases (through Phase 13) for FRESCO AUTOCLAVE
+// Progressive Levels & Phases (through Phase 14) for FRESCO AUTOCLAVE
 (function () {
   const LEVELS = [
   {
@@ -601,6 +601,44 @@
         "tags": [
           "2 Sentries",
           "Stealth"
+        ]
+      },
+      {
+        "id": 14,
+        "title": "Phase 14: Limited Noise Tolerance",
+        "goal": "Complete cycles with limited noise tolerance.",
+        "tip": "Noise alerts rise much faster here. Favor short quiet BLEED taps and never let pressure hit the red ceiling.",
+        "lanes": 3,
+        "traysTarget": 4,
+        "safeMin": 56,
+        "safeMax": 82,
+        "sterilizeRate": 20,
+        "coolRate": 5,
+        "startPressure": 44,
+        "baseDrift": 5.5,
+        "waveAmp": 3.5,
+        "waveFreq": 0.42,
+        "dryingTimer": 0,
+        "sentries": [
+          {
+            "speed": 0.32,
+            "range": 0.25,
+            "phaseOffset": 0.5,
+            "yRatio": 0.12
+          },
+          {
+            "speed": 0.38,
+            "range": 0.23,
+            "phaseOffset": 3.2,
+            "yRatio": 0.17
+          }
+        ],
+        "noiseMax": 70,
+        "stations": 0,
+        "requireSimultaneous": false,
+        "tags": [
+          "Strict Noise",
+          "3 Lanes"
         ]
       }
     ]
