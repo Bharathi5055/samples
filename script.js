@@ -200,7 +200,7 @@
 })();
 
 
-// Progressive Levels & Phases (through Phase 7) for FRESCO AUTOCLAVE
+// Progressive Levels & Phases (through Phase 8) for FRESCO AUTOCLAVE
 (function () {
   const LEVELS = [
   {
@@ -405,6 +405,38 @@
         "tags": [
           "Sentry Patrol",
           "Stealth"
+        ]
+      },
+      {
+        "id": 8,
+        "title": "Phase 8: Avoid Noise Alerts",
+        "goal": "Operate the autoclave while avoiding noise alerts.",
+        "tip": "Over-pressurizing rattles the hull loudly! Stay inside the green band and time any VENT bursts when the sentry is at the far side.",
+        "lanes": 2,
+        "traysTarget": 3,
+        "safeMin": 57,
+        "safeMax": 81,
+        "sterilizeRate": 19,
+        "coolRate": 5,
+        "startPressure": 38,
+        "baseDrift": 5.8,
+        "waveAmp": 3,
+        "waveFreq": 0.42,
+        "dryingTimer": 0,
+        "sentries": [
+          {
+            "speed": 0.3,
+            "range": 0.27,
+            "phaseOffset": 0.3,
+            "yRatio": 0.14
+          }
+        ],
+        "noiseMax": 90,
+        "stations": 0,
+        "requireSimultaneous": false,
+        "tags": [
+          "Sentry Patrol",
+          "Noise Limit"
         ]
       }
     ]
