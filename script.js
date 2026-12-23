@@ -200,7 +200,7 @@
 })();
 
 
-// Progressive Levels & Phases (through Phase 2) for FRESCO AUTOCLAVE
+// Progressive Levels & Phases (through Phase 3) for FRESCO AUTOCLAVE
 (function () {
   const LEVELS = [
   {
@@ -255,6 +255,37 @@
         "tags": [
           "Precision",
           "1 Lane"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "LEVEL 2 – Dual Lane Challenge",
+    "phases": [
+      {
+        "id": 3,
+        "title": "Phase 3: Dual Autoclave Lanes",
+        "goal": "Operate two autoclave lanes.",
+        "tip": "Lane 1 uses Q/A/Z and Lane 2 uses W/S/X — or press and hold the brass controls directly beneath each gauge.",
+        "lanes": 2,
+        "traysTarget": 2,
+        "safeMin": 54,
+        "safeMax": 84,
+        "sterilizeRate": 18,
+        "coolRate": 4,
+        "startPressure": 32,
+        "baseDrift": 3.5,
+        "waveAmp": 2,
+        "waveFreq": 0.3,
+        "dryingTimer": 0,
+        "sentries": [],
+        "noiseMax": 100,
+        "stations": 0,
+        "requireSimultaneous": false,
+        "tags": [
+          "Dual Lane",
+          "2 Trays"
         ]
       }
     ]
