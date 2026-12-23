@@ -200,7 +200,7 @@
 })();
 
 
-// Progressive Levels & Phases (through Phase 17) for FRESCO AUTOCLAVE
+// Progressive Levels & Phases (through Phase 18) for FRESCO AUTOCLAVE
 (function () {
   const LEVELS = [
   {
@@ -728,6 +728,46 @@
           "Network",
           "3 Lanes",
           "Tripping"
+        ]
+      },
+      {
+        "id": 18,
+        "title": "Phase 18: Sentries, Timers & Trays",
+        "goal": "Manage sentries, timers and trays together.",
+        "tip": "Keep stations lit to quiet steam, watch the lime plaster countdown, and balance all three trays around patrolling sentries.",
+        "lanes": 3,
+        "traysTarget": 5,
+        "safeMin": 56,
+        "safeMax": 82,
+        "sterilizeRate": 21,
+        "coolRate": 6,
+        "startPressure": 48,
+        "baseDrift": 6.8,
+        "waveAmp": 5,
+        "waveFreq": 0.5,
+        "dryingTimer": 66,
+        "sentries": [
+          {
+            "speed": 0.28,
+            "range": 0.23,
+            "phaseOffset": 0.2,
+            "yRatio": 0.13
+          },
+          {
+            "speed": 0.35,
+            "range": 0.22,
+            "phaseOffset": 3.1,
+            "yRatio": 0.17
+          }
+        ],
+        "noiseMax": 85,
+        "stations": 3,
+        "stationDecay": 20,
+        "requireSimultaneous": false,
+        "tags": [
+          "Network",
+          "Lime",
+          "Sentries"
         ]
       }
     ]
