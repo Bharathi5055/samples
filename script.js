@@ -200,7 +200,7 @@
 })();
 
 
-// Progressive Levels & Phases (through Phase 5) for FRESCO AUTOCLAVE
+// Progressive Levels & Phases (through Phase 6) for FRESCO AUTOCLAVE
 (function () {
   const LEVELS = [
   {
@@ -342,6 +342,31 @@
         "tags": [
           "Lime Timer",
           "1 Lane"
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Phase 6: Beat the Drying Timer",
+        "goal": "Complete cycles before the drying timer expires.",
+        "tip": "Keep both lanes sterilizing at the same time to finish before the plaster cures solid.",
+        "lanes": 2,
+        "traysTarget": 4,
+        "safeMin": 56,
+        "safeMax": 82,
+        "sterilizeRate": 20,
+        "coolRate": 6,
+        "startPressure": 42,
+        "baseDrift": 6,
+        "waveAmp": 4,
+        "waveFreq": 0.45,
+        "dryingTimer": 52,
+        "sentries": [],
+        "noiseMax": 100,
+        "stations": 0,
+        "requireSimultaneous": false,
+        "tags": [
+          "Lime Timer",
+          "Dual Lane"
         ]
       }
     ]
