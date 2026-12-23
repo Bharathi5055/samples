@@ -200,7 +200,7 @@
 })();
 
 
-// Progressive Levels & Phases (through Phase 1) for FRESCO AUTOCLAVE
+// Progressive Levels & Phases (through Phase 2) for FRESCO AUTOCLAVE
 (function () {
   const LEVELS = [
   {
@@ -229,6 +229,31 @@
         "requireSimultaneous": false,
         "tags": [
           "Training",
+          "1 Lane"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Phase 2: First Sealed Tray",
+        "goal": "Sterilize first sealed tray within safe pressure range.",
+        "tip": "Keep the needle steady inside the narrower green band until the golden seal completes. Avoid the red danger zone above 100 PSI.",
+        "lanes": 1,
+        "traysTarget": 2,
+        "safeMin": 58,
+        "safeMax": 82,
+        "sterilizeRate": 20,
+        "coolRate": 5,
+        "startPressure": 30,
+        "baseDrift": 4.5,
+        "waveAmp": 2.5,
+        "waveFreq": 0.35,
+        "dryingTimer": 0,
+        "sentries": [],
+        "noiseMax": 100,
+        "stations": 0,
+        "requireSimultaneous": false,
+        "tags": [
+          "Precision",
           "1 Lane"
         ]
       }
