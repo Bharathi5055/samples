@@ -200,7 +200,7 @@
 })();
 
 
-// Progressive Levels & Phases (through Phase 9) for FRESCO AUTOCLAVE
+// Progressive Levels & Phases (through Phase 10) for FRESCO AUTOCLAVE
 (function () {
   const LEVELS = [
   {
@@ -469,6 +469,32 @@
         "tags": [
           "Network",
           "2 Stations"
+        ]
+      },
+      {
+        "id": 10,
+        "title": "Phase 10: Balance Three Sealed Trays",
+        "goal": "Balance three sealed trays across the network.",
+        "tip": "Use Q/W/E (heat), A/S/D (bleed), Z/X/C (vent) or click directly. Keep all three stations lit to steady the triple-lane manifold.",
+        "lanes": 3,
+        "traysTarget": 3,
+        "safeMin": 56,
+        "safeMax": 83,
+        "sterilizeRate": 17,
+        "coolRate": 5,
+        "startPressure": 36,
+        "baseDrift": 6.5,
+        "waveAmp": 3.5,
+        "waveFreq": 0.4,
+        "dryingTimer": 0,
+        "sentries": [],
+        "noiseMax": 100,
+        "stations": 3,
+        "stationDecay": 0,
+        "requireSimultaneous": false,
+        "tags": [
+          "Network",
+          "3 Lanes"
         ]
       }
     ]
