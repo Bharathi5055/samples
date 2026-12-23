@@ -200,7 +200,7 @@
 })();
 
 
-// Progressive Levels & Phases (through Phase 3) for FRESCO AUTOCLAVE
+// Progressive Levels & Phases (through Phase 4) for FRESCO AUTOCLAVE
 (function () {
   const LEVELS = [
   {
@@ -286,6 +286,31 @@
         "tags": [
           "Dual Lane",
           "2 Trays"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Phase 4: Tighter Timing",
+        "goal": "Sterilize two trays with tighter timing.",
+        "tip": "Both lanes drift upward faster now. Bring one into the band, then feather the other with short HEAT/BLEED pulses.",
+        "lanes": 2,
+        "traysTarget": 4,
+        "safeMin": 58,
+        "safeMax": 80,
+        "sterilizeRate": 21,
+        "coolRate": 7,
+        "startPressure": 36,
+        "baseDrift": 6.2,
+        "waveAmp": 3.5,
+        "waveFreq": 0.45,
+        "dryingTimer": 0,
+        "sentries": [],
+        "noiseMax": 100,
+        "stations": 0,
+        "requireSimultaneous": false,
+        "tags": [
+          "Dual Lane",
+          "Tighter Band"
         ]
       }
     ]
