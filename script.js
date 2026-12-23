@@ -200,7 +200,7 @@
 })();
 
 
-// Progressive Levels & Phases (through Phase 11) for FRESCO AUTOCLAVE
+// Progressive Levels & Phases (through Phase 12) for FRESCO AUTOCLAVE
 (function () {
   const LEVELS = [
   {
@@ -529,6 +529,34 @@
         "tags": [
           "Dynamic Band",
           "Surges"
+        ]
+      },
+      {
+        "id": 12,
+        "title": "Phase 12: Simultaneous Cycles",
+        "goal": "Complete simultaneous sterilization cycles.",
+        "tip": "Both trays must remain inside the green safe band together to advance the shared seal lock!",
+        "lanes": 2,
+        "traysTarget": 2,
+        "safeMin": 54,
+        "safeMax": 82,
+        "sterilizeRate": 21,
+        "coolRate": 5,
+        "startPressure": 46,
+        "baseDrift": 5,
+        "waveAmp": 5.5,
+        "waveFreq": 0.5,
+        "shiftingBand": true,
+        "bandShiftAmp": 8,
+        "bandShiftFreq": 0.25,
+        "dryingTimer": 0,
+        "sentries": [],
+        "noiseMax": 100,
+        "stations": 0,
+        "requireSimultaneous": true,
+        "tags": [
+          "Simultaneous",
+          "Dynamic Band"
         ]
       }
     ]
