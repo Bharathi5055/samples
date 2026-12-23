@@ -200,7 +200,7 @@
 })();
 
 
-// Progressive Levels & Phases (through Phase 16) for FRESCO AUTOCLAVE
+// Progressive Levels & Phases (through Phase 17) for FRESCO AUTOCLAVE
 (function () {
   const LEVELS = [
   {
@@ -695,6 +695,39 @@
         "tags": [
           "Rapid Lime",
           "3 Lanes"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "LEVEL 9 – Master Network",
+    "phases": [
+      {
+        "id": 17,
+        "title": "Phase 17: Lanes & Pressure Stations",
+        "goal": "Control multiple lanes and pressure stations.",
+        "tip": "Stations gradually trip offline during heavy drift. Click them to re-engage the brass network and steady the lanes.",
+        "lanes": 3,
+        "traysTarget": 5,
+        "safeMin": 56,
+        "safeMax": 82,
+        "sterilizeRate": 19,
+        "coolRate": 6,
+        "startPressure": 46,
+        "baseDrift": 7.8,
+        "waveAmp": 5.5,
+        "waveFreq": 0.52,
+        "dryingTimer": 0,
+        "sentries": [],
+        "noiseMax": 100,
+        "stations": 3,
+        "stationDecay": 16,
+        "requireSimultaneous": false,
+        "tags": [
+          "Network",
+          "3 Lanes",
+          "Tripping"
         ]
       }
     ]
