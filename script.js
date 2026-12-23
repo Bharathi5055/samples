@@ -200,7 +200,7 @@
 })();
 
 
-// Progressive Levels & Phases (through Phase 10) for FRESCO AUTOCLAVE
+// Progressive Levels & Phases (through Phase 11) for FRESCO AUTOCLAVE
 (function () {
   const LEVELS = [
   {
@@ -495,6 +495,40 @@
         "tags": [
           "Network",
           "3 Lanes"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "LEVEL 6 – Advanced Pressure Control",
+    "phases": [
+      {
+        "id": 11,
+        "title": "Phase 11: Changing Pressure Conditions",
+        "goal": "Handle changing pressure conditions.",
+        "tip": "Kiln surges and drafts now shift the safe green band up and down! Follow the moving band carefully.",
+        "lanes": 2,
+        "traysTarget": 4,
+        "safeMin": 55,
+        "safeMax": 80,
+        "sterilizeRate": 19,
+        "coolRate": 6,
+        "startPressure": 44,
+        "baseDrift": 5.5,
+        "waveAmp": 7.5,
+        "waveFreq": 0.6,
+        "shiftingBand": true,
+        "bandShiftAmp": 12,
+        "bandShiftFreq": 0.32,
+        "dryingTimer": 0,
+        "sentries": [],
+        "noiseMax": 100,
+        "stations": 0,
+        "requireSimultaneous": false,
+        "tags": [
+          "Dynamic Band",
+          "Surges"
         ]
       }
     ]
