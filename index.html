@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FRESCO AUTOCLAVE</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Compact Workshop Header -->
+    <header class="hud-bar">
+      <div class="brand-group">
+        <span class="brand-seal" aria-hidden="true">âœ¦</span>
+        <div>
+          <h1 class="brand-title">FRESCO AUTOCLAVE</h1>
+          <div id="hud-phase-label" class="phase-subtitle">Select a Phase</div>
+        </div>
+      </div>
+
+      <div class="hud-metrics">
+        <div class="metric-pill" id="metric-trays" title="Sterilized Trays">
+          <span class="metric-label">TRAYS</span>
+          <span class="metric-value" id="val-trays">0 / 0</span>
+        </div>
+        <div class="metric-pill hidden" id="metric-drying" title="Lime Plaster Drying Timer">
+          <span class="metric-label">LIME</span>
+          <span class="metric-value" id="val-drying">--s</span>
+        </div>
+        <div class="metric-pill hidden" id="metric-noise" title="Noise Alert Level">
+          <span class="metric-label">NOISE</span>
+          <div class="mini-bar"><div class="mini-bar-fill noise-fill" id="bar-noise"></div></div>
+        </div>
+        <div class="metric-pill hidden" id="metric-stations" title="Active Network Stations">
+          <span class="metric-label">NET</span>
+          <span class="metric-value" id="val-stations">0 / 0</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button class="icon-btn" id="btn-phases" title="All Levels & Phases">Phases</button>
+        <button class="icon-btn" id="btn-restart" title="Restart Phase (R)">Restart</button>
+        <button class="icon-btn" id="btn-mute" title="Toggle Sound">SFX On</button>
+        <button class="icon-btn" id="btn-pause" title="Pause (P)">Pause</button>
+      </div>
+    </header>
+
+    <!-- Main Interactive Stage -->
+    <main class="stage-wrap">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Subtle Objective Banner during play -->
+      <div id="objective-banner" class="objective-banner hidden">
+        <span id="objective-text"></span>
+      </div>
+
+      <!-- Subtle Keyboard Hint Footer -->
+      <div id="controls-hint" class="controls-hint hidden">
+        <span>Hold <b>HEAT</b> or <b>Q/W/E</b></span>
+        <span>Â·</span>
+        <span><b>BLEED</b> (quiet) or <b>A/S/D</b></span>
+        <span>Â·</span>
+        <span><b>VENT</b> (fast, loud) or <b>Z/X/C</b></span>
+        <span>Â·</span>
+        <span>Click stations to balance network</span>
+      </div>
+
+      <!-- Title / Welcome Overlay -->
+      <div id="overlay-title" class="overlay">
+        <div class="panel title-panel">
+          <div class="plaster-crest">
+            <span class="crest-line"></span>
+            <span class="crest-icon">â—Ž</span>
+            <span class="crest-line"></span>
+          </div>
+          <h2 class="hero-title">FRESCO AUTOCLAVE</h2>
+          <p class="hero-sub">Ten Levels Â· Twenty Phases Â· Brass Pressure &amp; Wet Lime Plaster</p>
+          <p class="hero-desc">
+            Keep sealed fresco pigment trays inside the safe pressure band, stabilize mosaic
+            control stations, race the drying lime timer, and keep your steam valves quiet
+            around patrolling workshop sentries.
+          </p>
+          <div class="hero-buttons">
+            <button class="primary-btn" id="btn-play-start">Begin Level 1</button>
+            <button class="secondary-btn" id="btn-continue" style="display:none;">Continue Phase</button>
+            <button class="secondary-btn" id="btn-open-map">Browse 20 Phases</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase Intro Card (Brief & crisp) -->
+      <div id="overlay-intro" class="overlay hidden">
+        <div class="panel intro-panel">
+          <div class="eyebrow" id="intro-level">LEVEL 1</div>
+          <h2 id="intro-title">Phase 1</h2>
+          <p id="intro-goal" class="intro-goal"></p>
+          <div id="intro-tags" class="intro-tags"></div>
+          <p id="intro-tip" class="intro-tip"></p>
+          <div class="hero-buttons">
+            <button class="primary-btn" id="btn-start-phase">Start Phase</button>
+            <button class="secondary-btn" id="btn-intro-map">Phase Map</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase Complete Overlay -->
+      <div id="overlay-win" class="overlay hidden">
+        <div class="panel win-panel">
+          <div class="eyebrow" id="win-level">LEVEL COMPLETE</div>
+          <h2 id="win-title">Phase Sealed!</h2>
+          <div class="seal-rating" id="win-seals">âœ¦ âœ¦ âœ¦</div>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-label">Time</div>
+              <div class="stat-val" id="win-time">0.0s</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Peak Noise</div>
+              <div class="stat-val" id="win-noise">0%</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Hull Stress</div>
+              <div class="stat-val" id="win-stress">0%</div>
+            </div>
+          </div>
+          <div class="hero-buttons">
+            <button class="primary-btn" id="btn-next-phase">Next Phase</button>
+            <button class="secondary-btn" id="btn-replay-phase">Replay</button>
+            <button class="secondary-btn" id="btn-win-map">Phase Map</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over / Fail Overlay -->
+      <div id="overlay-fail" class="overlay hidden">
+        <div class="panel fail-panel">
+          <div class="eyebrow fail-eyebrow">CYCLE INTERRUPTED</div>
+          <h2 id="fail-title">Pressure Rupture</h2>
+          <p id="fail-reason" class="intro-goal"></p>
+          <div class="hero-buttons">
+            <button class="primary-btn" id="btn-retry-phase">Try Again</button>
+            <button class="secondary-btn" id="btn-fail-map">Phase Map</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="overlay-pause" class="overlay hidden">
+        <div class="panel pause-panel">
+          <div class="eyebrow">PAUSED</div>
+          <h2 id="pause-phase-name">Phase 1</h2>
+          <div class="hero-buttons">
+            <button class="primary-btn" id="btn-resume">Resume</button>
+            <button class="secondary-btn" id="btn-pause-restart">Restart</button>
+            <button class="secondary-btn" id="btn-pause-map">Phase Map</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level & Phase Selector Drawer -->
+      <div id="overlay-map" class="overlay hidden">
+        <div class="panel map-panel">
+          <div class="map-header">
+            <div>
+              <div class="eyebrow">WORKSHOP ARCHIVE</div>
+              <h2>10 Levels Â· 20 Phases</h2>
+            </div>
+            <button class="icon-btn" id="btn-close-map">Close</button>
+          </div>
+          <div id="phase-map-grid" class="phase-map-grid"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
