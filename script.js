@@ -200,7 +200,7 @@
 })();
 
 
-// Progressive Levels & Phases (through Phase 18) for FRESCO AUTOCLAVE
+// Progressive Levels & Phases (through Phase 19) for FRESCO AUTOCLAVE
 (function () {
   const LEVELS = [
   {
@@ -768,6 +768,54 @@
           "Network",
           "Lime",
           "Sentries"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "LEVEL 10 – Fresco Autoclave Grand Finale",
+    "phases": [
+      {
+        "id": 19,
+        "title": "Phase 19: Multi-Tray Sterilization",
+        "goal": "Complete a complex multi-tray sterilization challenge.",
+        "tip": "Shifting safe bands, tripping mosaic stations, drying lime, and dual sentries — stay calm and keep pulses crisp!",
+        "lanes": 3,
+        "traysTarget": 6,
+        "safeMin": 55,
+        "safeMax": 82,
+        "sterilizeRate": 22,
+        "coolRate": 7,
+        "startPressure": 50,
+        "baseDrift": 7.4,
+        "waveAmp": 6.5,
+        "waveFreq": 0.58,
+        "shiftingBand": true,
+        "bandShiftAmp": 9,
+        "bandShiftFreq": 0.28,
+        "dryingTimer": 72,
+        "sentries": [
+          {
+            "speed": 0.31,
+            "range": 0.23,
+            "phaseOffset": 0,
+            "yRatio": 0.12
+          },
+          {
+            "speed": 0.37,
+            "range": 0.22,
+            "phaseOffset": 2.9,
+            "yRatio": 0.17
+          }
+        ],
+        "noiseMax": 82,
+        "stations": 3,
+        "stationDecay": 18,
+        "requireSimultaneous": false,
+        "tags": [
+          "Finale",
+          "All Systems"
         ]
       }
     ]
