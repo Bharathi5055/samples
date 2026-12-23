@@ -200,7 +200,7 @@
 })();
 
 
-// Progressive Levels & Phases (through Phase 12) for FRESCO AUTOCLAVE
+// Progressive Levels & Phases (through Phase 13) for FRESCO AUTOCLAVE
 (function () {
   const LEVELS = [
   {
@@ -557,6 +557,50 @@
         "tags": [
           "Simultaneous",
           "Dynamic Band"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "LEVEL 7 – Sentry Patrol Challenge",
+    "phases": [
+      {
+        "id": 13,
+        "title": "Phase 13: Multiple Sentry Zones",
+        "goal": "Manage multiple sentry patrol zones.",
+        "tip": "Two sentries cross the upper gallery out of phase. Watch for quiet gaps before bleeding or venting pressure.",
+        "lanes": 2,
+        "traysTarget": 4,
+        "safeMin": 56,
+        "safeMax": 82,
+        "sterilizeRate": 19,
+        "coolRate": 6,
+        "startPressure": 40,
+        "baseDrift": 6.2,
+        "waveAmp": 4,
+        "waveFreq": 0.45,
+        "dryingTimer": 0,
+        "sentries": [
+          {
+            "speed": 0.28,
+            "range": 0.23,
+            "phaseOffset": 0,
+            "yRatio": 0.12
+          },
+          {
+            "speed": 0.34,
+            "range": 0.22,
+            "phaseOffset": 2.8,
+            "yRatio": 0.17
+          }
+        ],
+        "noiseMax": 88,
+        "stations": 0,
+        "requireSimultaneous": false,
+        "tags": [
+          "2 Sentries",
+          "Stealth"
         ]
       }
     ]
