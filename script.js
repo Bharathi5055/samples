@@ -200,7 +200,7 @@
 })();
 
 
-// Progressive Levels & Phases (through Phase 15) for FRESCO AUTOCLAVE
+// Progressive Levels & Phases (through Phase 16) for FRESCO AUTOCLAVE
 (function () {
   const LEVELS = [
   {
@@ -670,6 +670,31 @@
         "tags": [
           "Rapid Lime",
           "Surges"
+        ]
+      },
+      {
+        "id": 16,
+        "title": "Phase 16: Cycles Before Deadline",
+        "goal": "Complete multiple cycles before the deadline.",
+        "tip": "Three lanes under a tight lime clock! Cycle HEAT quickly at start so all three trays enter the green band together.",
+        "lanes": 3,
+        "traysTarget": 5,
+        "safeMin": 55,
+        "safeMax": 83,
+        "sterilizeRate": 23,
+        "coolRate": 7,
+        "startPressure": 50,
+        "baseDrift": 6.5,
+        "waveAmp": 5,
+        "waveFreq": 0.5,
+        "dryingTimer": 52,
+        "sentries": [],
+        "noiseMax": 100,
+        "stations": 0,
+        "requireSimultaneous": false,
+        "tags": [
+          "Rapid Lime",
+          "3 Lanes"
         ]
       }
     ]
