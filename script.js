@@ -200,7 +200,7 @@
 })();
 
 
-// Progressive Levels & Phases (through Phase 14) for FRESCO AUTOCLAVE
+// Progressive Levels & Phases (through Phase 15) for FRESCO AUTOCLAVE
 (function () {
   const LEVELS = [
   {
@@ -639,6 +639,37 @@
         "tags": [
           "Strict Noise",
           "3 Lanes"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "LEVEL 8 – Rapid Drying Crisis",
+    "phases": [
+      {
+        "id": 15,
+        "title": "Phase 15: Faster Lime Drying",
+        "goal": "Handle faster lime-plaster drying.",
+        "tip": "Warm kiln drafts speed up plaster curing. Keep pressure centered and maintain steady sterilization with minimal cooling.",
+        "lanes": 2,
+        "traysTarget": 4,
+        "safeMin": 56,
+        "safeMax": 82,
+        "sterilizeRate": 23,
+        "coolRate": 7,
+        "startPressure": 48,
+        "baseDrift": 7.2,
+        "waveAmp": 6,
+        "waveFreq": 0.58,
+        "dryingTimer": 40,
+        "sentries": [],
+        "noiseMax": 100,
+        "stations": 0,
+        "requireSimultaneous": false,
+        "tags": [
+          "Rapid Lime",
+          "Surges"
         ]
       }
     ]
