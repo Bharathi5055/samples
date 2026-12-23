@@ -200,628 +200,545 @@
 })();
 
 
-// Progressive Levels & Phases (through Phase 19) for FRESCO AUTOCLAVE
+// Complete 10-Level, 20-Phase specification for FRESCO AUTOCLAVE
 (function () {
   const LEVELS = [
-  {
-    "id": 1,
-    "title": "LEVEL 1 – Basic Autoclave Training",
-    "phases": [
-      {
-        "id": 1,
-        "title": "Phase 1: Controls & Pressure Gauge",
-        "goal": "Learn autoclave controls and pressure gauge.",
-        "tip": "Hold HEAT (or Q) to climb into the green safe band. Use BLEED (or A) for gentle drops and VENT (or Z) to release pressure fast.",
-        "lanes": 1,
-        "traysTarget": 1,
-        "safeMin": 52,
-        "safeMax": 84,
-        "sterilizeRate": 24,
-        "coolRate": 4,
-        "startPressure": 28,
-        "baseDrift": 1.5,
-        "waveAmp": 0,
-        "waveFreq": 0,
-        "dryingTimer": 0,
-        "sentries": [],
-        "noiseMax": 100,
-        "stations": 0,
-        "requireSimultaneous": false,
-        "tags": [
-          "Training",
-          "1 Lane"
-        ]
-      },
-      {
-        "id": 2,
-        "title": "Phase 2: First Sealed Tray",
-        "goal": "Sterilize first sealed tray within safe pressure range.",
-        "tip": "Keep the needle steady inside the narrower green band until the golden seal completes. Avoid the red danger zone above 100 PSI.",
-        "lanes": 1,
-        "traysTarget": 2,
-        "safeMin": 58,
-        "safeMax": 82,
-        "sterilizeRate": 20,
-        "coolRate": 5,
-        "startPressure": 30,
-        "baseDrift": 4.5,
-        "waveAmp": 2.5,
-        "waveFreq": 0.35,
-        "dryingTimer": 0,
-        "sentries": [],
-        "noiseMax": 100,
-        "stations": 0,
-        "requireSimultaneous": false,
-        "tags": [
-          "Precision",
-          "1 Lane"
-        ]
-      }
-    ]
-  },
-  {
-    "id": 2,
-    "title": "LEVEL 2 – Dual Lane Challenge",
-    "phases": [
-      {
-        "id": 3,
-        "title": "Phase 3: Dual Autoclave Lanes",
-        "goal": "Operate two autoclave lanes.",
-        "tip": "Lane 1 uses Q/A/Z and Lane 2 uses W/S/X — or press and hold the brass controls directly beneath each gauge.",
-        "lanes": 2,
-        "traysTarget": 2,
-        "safeMin": 54,
-        "safeMax": 84,
-        "sterilizeRate": 18,
-        "coolRate": 4,
-        "startPressure": 32,
-        "baseDrift": 3.5,
-        "waveAmp": 2,
-        "waveFreq": 0.3,
-        "dryingTimer": 0,
-        "sentries": [],
-        "noiseMax": 100,
-        "stations": 0,
-        "requireSimultaneous": false,
-        "tags": [
-          "Dual Lane",
-          "2 Trays"
-        ]
-      },
-      {
-        "id": 4,
-        "title": "Phase 4: Tighter Timing",
-        "goal": "Sterilize two trays with tighter timing.",
-        "tip": "Both lanes drift upward faster now. Bring one into the band, then feather the other with short HEAT/BLEED pulses.",
-        "lanes": 2,
-        "traysTarget": 4,
-        "safeMin": 58,
-        "safeMax": 80,
-        "sterilizeRate": 21,
-        "coolRate": 7,
-        "startPressure": 36,
-        "baseDrift": 6.2,
-        "waveAmp": 3.5,
-        "waveFreq": 0.45,
-        "dryingTimer": 0,
-        "sentries": [],
-        "noiseMax": 100,
-        "stations": 0,
-        "requireSimultaneous": false,
-        "tags": [
-          "Dual Lane",
-          "Tighter Band"
-        ]
-      }
-    ]
-  },
-  {
-    "id": 3,
-    "title": "LEVEL 3 – Drying Lime Pressure",
-    "phases": [
-      {
-        "id": 5,
-        "title": "Phase 5: Drying Lime Plaster",
-        "goal": "Manage pressure while lime plaster dries.",
-        "tip": "Fresh lime plaster dries continuously — watch the LIME timer at the top and the cracks creeping around the frame.",
-        "lanes": 1,
-        "traysTarget": 2,
-        "safeMin": 56,
-        "safeMax": 82,
-        "sterilizeRate": 20,
-        "coolRate": 5,
-        "startPressure": 40,
-        "baseDrift": 5.5,
-        "waveAmp": 3,
-        "waveFreq": 0.4,
-        "dryingTimer": 48,
-        "sentries": [],
-        "noiseMax": 100,
-        "stations": 0,
-        "requireSimultaneous": false,
-        "tags": [
-          "Lime Timer",
-          "1 Lane"
-        ]
-      },
-      {
-        "id": 6,
-        "title": "Phase 6: Beat the Drying Timer",
-        "goal": "Complete cycles before the drying timer expires.",
-        "tip": "Keep both lanes sterilizing at the same time to finish before the plaster cures solid.",
-        "lanes": 2,
-        "traysTarget": 4,
-        "safeMin": 56,
-        "safeMax": 82,
-        "sterilizeRate": 20,
-        "coolRate": 6,
-        "startPressure": 42,
-        "baseDrift": 6,
-        "waveAmp": 4,
-        "waveFreq": 0.45,
-        "dryingTimer": 52,
-        "sentries": [],
-        "noiseMax": 100,
-        "stations": 0,
-        "requireSimultaneous": false,
-        "tags": [
-          "Lime Timer",
-          "Dual Lane"
-        ]
-      }
-    ]
-  },
-  {
-    "id": 4,
-    "title": "LEVEL 4 – Sentry Silence",
-    "phases": [
-      {
-        "id": 7,
-        "title": "Phase 7: Sentry Movement Patterns",
-        "goal": "Learn sentry movement patterns.",
-        "tip": "The brass sentry sweeps overhead with a listening cone. Quick VENT releases loud sound ripples — use quiet BLEED when it glides nearby.",
-        "lanes": 1,
-        "traysTarget": 2,
-        "safeMin": 54,
-        "safeMax": 84,
-        "sterilizeRate": 19,
-        "coolRate": 4,
-        "startPressure": 34,
-        "baseDrift": 4.5,
-        "waveAmp": 2,
-        "waveFreq": 0.35,
-        "dryingTimer": 0,
-        "sentries": [
-          {
-            "speed": 0.22,
-            "range": 0.26,
-            "phaseOffset": 0,
-            "yRatio": 0.14
-          }
-        ],
-        "noiseMax": 100,
-        "stations": 0,
-        "requireSimultaneous": false,
-        "tags": [
-          "Sentry Patrol",
-          "Stealth"
-        ]
-      },
-      {
-        "id": 8,
-        "title": "Phase 8: Avoid Noise Alerts",
-        "goal": "Operate the autoclave while avoiding noise alerts.",
-        "tip": "Over-pressurizing rattles the hull loudly! Stay inside the green band and time any VENT bursts when the sentry is at the far side.",
-        "lanes": 2,
-        "traysTarget": 3,
-        "safeMin": 57,
-        "safeMax": 81,
-        "sterilizeRate": 19,
-        "coolRate": 5,
-        "startPressure": 38,
-        "baseDrift": 5.8,
-        "waveAmp": 3,
-        "waveFreq": 0.42,
-        "dryingTimer": 0,
-        "sentries": [
-          {
-            "speed": 0.3,
-            "range": 0.27,
-            "phaseOffset": 0.3,
-            "yRatio": 0.14
-          }
-        ],
-        "noiseMax": 90,
-        "stations": 0,
-        "requireSimultaneous": false,
-        "tags": [
-          "Sentry Patrol",
-          "Noise Limit"
-        ]
-      }
-    ]
-  },
-  {
-    "id": 5,
-    "title": "LEVEL 5 – Mosaic Network",
-    "phases": [
-      {
-        "id": 9,
-        "title": "Phase 9: Pressure Control Stations",
-        "goal": "Activate multiple pressure control stations.",
-        "tip": "Click the glowing brass mosaic stations connected to the pipes. Active stations calm pressure drift and accelerate sterilization!",
-        "lanes": 2,
-        "traysTarget": 3,
-        "safeMin": 55,
-        "safeMax": 83,
-        "sterilizeRate": 16,
-        "coolRate": 5,
-        "startPressure": 35,
-        "baseDrift": 7.5,
-        "waveAmp": 3,
-        "waveFreq": 0.38,
-        "dryingTimer": 0,
-        "sentries": [],
-        "noiseMax": 100,
-        "stations": 2,
-        "stationDecay": 0,
-        "requireSimultaneous": false,
-        "tags": [
-          "Network",
-          "2 Stations"
-        ]
-      },
-      {
-        "id": 10,
-        "title": "Phase 10: Balance Three Sealed Trays",
-        "goal": "Balance three sealed trays across the network.",
-        "tip": "Use Q/W/E (heat), A/S/D (bleed), Z/X/C (vent) or click directly. Keep all three stations lit to steady the triple-lane manifold.",
-        "lanes": 3,
-        "traysTarget": 3,
-        "safeMin": 56,
-        "safeMax": 83,
-        "sterilizeRate": 17,
-        "coolRate": 5,
-        "startPressure": 36,
-        "baseDrift": 6.5,
-        "waveAmp": 3.5,
-        "waveFreq": 0.4,
-        "dryingTimer": 0,
-        "sentries": [],
-        "noiseMax": 100,
-        "stations": 3,
-        "stationDecay": 0,
-        "requireSimultaneous": false,
-        "tags": [
-          "Network",
-          "3 Lanes"
-        ]
-      }
-    ]
-  },
-  {
-    "id": 6,
-    "title": "LEVEL 6 – Advanced Pressure Control",
-    "phases": [
-      {
-        "id": 11,
-        "title": "Phase 11: Changing Pressure Conditions",
-        "goal": "Handle changing pressure conditions.",
-        "tip": "Kiln surges and drafts now shift the safe green band up and down! Follow the moving band carefully.",
-        "lanes": 2,
-        "traysTarget": 4,
-        "safeMin": 55,
-        "safeMax": 80,
-        "sterilizeRate": 19,
-        "coolRate": 6,
-        "startPressure": 44,
-        "baseDrift": 5.5,
-        "waveAmp": 7.5,
-        "waveFreq": 0.6,
-        "shiftingBand": true,
-        "bandShiftAmp": 12,
-        "bandShiftFreq": 0.32,
-        "dryingTimer": 0,
-        "sentries": [],
-        "noiseMax": 100,
-        "stations": 0,
-        "requireSimultaneous": false,
-        "tags": [
-          "Dynamic Band",
-          "Surges"
-        ]
-      },
-      {
-        "id": 12,
-        "title": "Phase 12: Simultaneous Cycles",
-        "goal": "Complete simultaneous sterilization cycles.",
-        "tip": "Both trays must remain inside the green safe band together to advance the shared seal lock!",
-        "lanes": 2,
-        "traysTarget": 2,
-        "safeMin": 54,
-        "safeMax": 82,
-        "sterilizeRate": 21,
-        "coolRate": 5,
-        "startPressure": 46,
-        "baseDrift": 5,
-        "waveAmp": 5.5,
-        "waveFreq": 0.5,
-        "shiftingBand": true,
-        "bandShiftAmp": 8,
-        "bandShiftFreq": 0.25,
-        "dryingTimer": 0,
-        "sentries": [],
-        "noiseMax": 100,
-        "stations": 0,
-        "requireSimultaneous": true,
-        "tags": [
-          "Simultaneous",
-          "Dynamic Band"
-        ]
-      }
-    ]
-  },
-  {
-    "id": 7,
-    "title": "LEVEL 7 – Sentry Patrol Challenge",
-    "phases": [
-      {
-        "id": 13,
-        "title": "Phase 13: Multiple Sentry Zones",
-        "goal": "Manage multiple sentry patrol zones.",
-        "tip": "Two sentries cross the upper gallery out of phase. Watch for quiet gaps before bleeding or venting pressure.",
-        "lanes": 2,
-        "traysTarget": 4,
-        "safeMin": 56,
-        "safeMax": 82,
-        "sterilizeRate": 19,
-        "coolRate": 6,
-        "startPressure": 40,
-        "baseDrift": 6.2,
-        "waveAmp": 4,
-        "waveFreq": 0.45,
-        "dryingTimer": 0,
-        "sentries": [
-          {
-            "speed": 0.28,
-            "range": 0.23,
-            "phaseOffset": 0,
-            "yRatio": 0.12
-          },
-          {
-            "speed": 0.34,
-            "range": 0.22,
-            "phaseOffset": 2.8,
-            "yRatio": 0.17
-          }
-        ],
-        "noiseMax": 88,
-        "stations": 0,
-        "requireSimultaneous": false,
-        "tags": [
-          "2 Sentries",
-          "Stealth"
-        ]
-      },
-      {
-        "id": 14,
-        "title": "Phase 14: Limited Noise Tolerance",
-        "goal": "Complete cycles with limited noise tolerance.",
-        "tip": "Noise alerts rise much faster here. Favor short quiet BLEED taps and never let pressure hit the red ceiling.",
-        "lanes": 3,
-        "traysTarget": 4,
-        "safeMin": 56,
-        "safeMax": 82,
-        "sterilizeRate": 20,
-        "coolRate": 5,
-        "startPressure": 44,
-        "baseDrift": 5.5,
-        "waveAmp": 3.5,
-        "waveFreq": 0.42,
-        "dryingTimer": 0,
-        "sentries": [
-          {
-            "speed": 0.32,
-            "range": 0.25,
-            "phaseOffset": 0.5,
-            "yRatio": 0.12
-          },
-          {
-            "speed": 0.38,
-            "range": 0.23,
-            "phaseOffset": 3.2,
-            "yRatio": 0.17
-          }
-        ],
-        "noiseMax": 70,
-        "stations": 0,
-        "requireSimultaneous": false,
-        "tags": [
-          "Strict Noise",
-          "3 Lanes"
-        ]
-      }
-    ]
-  },
-  {
-    "id": 8,
-    "title": "LEVEL 8 – Rapid Drying Crisis",
-    "phases": [
-      {
-        "id": 15,
-        "title": "Phase 15: Faster Lime Drying",
-        "goal": "Handle faster lime-plaster drying.",
-        "tip": "Warm kiln drafts speed up plaster curing. Keep pressure centered and maintain steady sterilization with minimal cooling.",
-        "lanes": 2,
-        "traysTarget": 4,
-        "safeMin": 56,
-        "safeMax": 82,
-        "sterilizeRate": 23,
-        "coolRate": 7,
-        "startPressure": 48,
-        "baseDrift": 7.2,
-        "waveAmp": 6,
-        "waveFreq": 0.58,
-        "dryingTimer": 40,
-        "sentries": [],
-        "noiseMax": 100,
-        "stations": 0,
-        "requireSimultaneous": false,
-        "tags": [
-          "Rapid Lime",
-          "Surges"
-        ]
-      },
-      {
-        "id": 16,
-        "title": "Phase 16: Cycles Before Deadline",
-        "goal": "Complete multiple cycles before the deadline.",
-        "tip": "Three lanes under a tight lime clock! Cycle HEAT quickly at start so all three trays enter the green band together.",
-        "lanes": 3,
-        "traysTarget": 5,
-        "safeMin": 55,
-        "safeMax": 83,
-        "sterilizeRate": 23,
-        "coolRate": 7,
-        "startPressure": 50,
-        "baseDrift": 6.5,
-        "waveAmp": 5,
-        "waveFreq": 0.5,
-        "dryingTimer": 52,
-        "sentries": [],
-        "noiseMax": 100,
-        "stations": 0,
-        "requireSimultaneous": false,
-        "tags": [
-          "Rapid Lime",
-          "3 Lanes"
-        ]
-      }
-    ]
-  },
-  {
-    "id": 9,
-    "title": "LEVEL 9 – Master Network",
-    "phases": [
-      {
-        "id": 17,
-        "title": "Phase 17: Lanes & Pressure Stations",
-        "goal": "Control multiple lanes and pressure stations.",
-        "tip": "Stations gradually trip offline during heavy drift. Click them to re-engage the brass network and steady the lanes.",
-        "lanes": 3,
-        "traysTarget": 5,
-        "safeMin": 56,
-        "safeMax": 82,
-        "sterilizeRate": 19,
-        "coolRate": 6,
-        "startPressure": 46,
-        "baseDrift": 7.8,
-        "waveAmp": 5.5,
-        "waveFreq": 0.52,
-        "dryingTimer": 0,
-        "sentries": [],
-        "noiseMax": 100,
-        "stations": 3,
-        "stationDecay": 16,
-        "requireSimultaneous": false,
-        "tags": [
-          "Network",
-          "3 Lanes",
-          "Tripping"
-        ]
-      },
-      {
-        "id": 18,
-        "title": "Phase 18: Sentries, Timers & Trays",
-        "goal": "Manage sentries, timers and trays together.",
-        "tip": "Keep stations lit to quiet steam, watch the lime plaster countdown, and balance all three trays around patrolling sentries.",
-        "lanes": 3,
-        "traysTarget": 5,
-        "safeMin": 56,
-        "safeMax": 82,
-        "sterilizeRate": 21,
-        "coolRate": 6,
-        "startPressure": 48,
-        "baseDrift": 6.8,
-        "waveAmp": 5,
-        "waveFreq": 0.5,
-        "dryingTimer": 66,
-        "sentries": [
-          {
-            "speed": 0.28,
-            "range": 0.23,
-            "phaseOffset": 0.2,
-            "yRatio": 0.13
-          },
-          {
-            "speed": 0.35,
-            "range": 0.22,
-            "phaseOffset": 3.1,
-            "yRatio": 0.17
-          }
-        ],
-        "noiseMax": 85,
-        "stations": 3,
-        "stationDecay": 20,
-        "requireSimultaneous": false,
-        "tags": [
-          "Network",
-          "Lime",
-          "Sentries"
-        ]
-      }
-    ]
-  },
-  {
-    "id": 10,
-    "title": "LEVEL 10 – Fresco Autoclave Grand Finale",
-    "phases": [
-      {
-        "id": 19,
-        "title": "Phase 19: Multi-Tray Sterilization",
-        "goal": "Complete a complex multi-tray sterilization challenge.",
-        "tip": "Shifting safe bands, tripping mosaic stations, drying lime, and dual sentries — stay calm and keep pulses crisp!",
-        "lanes": 3,
-        "traysTarget": 6,
-        "safeMin": 55,
-        "safeMax": 82,
-        "sterilizeRate": 22,
-        "coolRate": 7,
-        "startPressure": 50,
-        "baseDrift": 7.4,
-        "waveAmp": 6.5,
-        "waveFreq": 0.58,
-        "shiftingBand": true,
-        "bandShiftAmp": 9,
-        "bandShiftFreq": 0.28,
-        "dryingTimer": 72,
-        "sentries": [
-          {
-            "speed": 0.31,
-            "range": 0.23,
-            "phaseOffset": 0,
-            "yRatio": 0.12
-          },
-          {
-            "speed": 0.37,
-            "range": 0.22,
-            "phaseOffset": 2.9,
-            "yRatio": 0.17
-          }
-        ],
-        "noiseMax": 82,
-        "stations": 3,
-        "stationDecay": 18,
-        "requireSimultaneous": false,
-        "tags": [
-          "Finale",
-          "All Systems"
-        ]
-      }
-    ]
-  }
-];
+    {
+      id: 1,
+      title: "LEVEL 1 â€“ Basic Autoclave Training",
+      phases: [
+        {
+          id: 1,
+          title: "Phase 1: Controls & Pressure Gauge",
+          goal: "Learn autoclave controls and pressure gauge.",
+          tip: "Hold HEAT (or Q) to climb into the green safe band. Use BLEED (or A) for gentle drops and VENT (or Z) to release pressure fast.",
+          lanes: 1,
+          traysTarget: 1,
+          safeMin: 52,
+          safeMax: 84,
+          sterilizeRate: 24,
+          coolRate: 4,
+          startPressure: 28,
+          baseDrift: 1.5,
+          waveAmp: 0,
+          waveFreq: 0,
+          dryingTimer: 0,
+          sentries: [],
+          noiseMax: 100,
+          stations: 0,
+          requireSimultaneous: false,
+          tags: ["Training", "1 Lane"]
+        },
+        {
+          id: 2,
+          title: "Phase 2: First Sealed Tray",
+          goal: "Sterilize first sealed tray within safe pressure range.",
+          tip: "Keep the needle steady inside the narrower green band until the golden seal completes. Avoid the red danger zone above 100 PSI.",
+          lanes: 1,
+          traysTarget: 2,
+          safeMin: 58,
+          safeMax: 82,
+          sterilizeRate: 20,
+          coolRate: 5,
+          startPressure: 30,
+          baseDrift: 4.5,
+          waveAmp: 2.5,
+          waveFreq: 0.35,
+          dryingTimer: 0,
+          sentries: [],
+          noiseMax: 100,
+          stations: 0,
+          requireSimultaneous: false,
+          tags: ["Precision", "1 Lane"]
+        }
+      ]
+    },
+    {
+      id: 2,
+      title: "LEVEL 2 â€“ Dual Lane Challenge",
+      phases: [
+        {
+          id: 3,
+          title: "Phase 3: Dual Autoclave Lanes",
+          goal: "Operate two autoclave lanes.",
+          tip: "Lane 1 uses Q/A/Z and Lane 2 uses W/S/X â€” or press and hold the brass controls directly beneath each gauge.",
+          lanes: 2,
+          traysTarget: 2,
+          safeMin: 54,
+          safeMax: 84,
+          sterilizeRate: 18,
+          coolRate: 4,
+          startPressure: 32,
+          baseDrift: 3.5,
+          waveAmp: 2,
+          waveFreq: 0.3,
+          dryingTimer: 0,
+          sentries: [],
+          noiseMax: 100,
+          stations: 0,
+          requireSimultaneous: false,
+          tags: ["Dual Lane", "2 Trays"]
+        },
+        {
+          id: 4,
+          title: "Phase 4: Tighter Timing",
+          goal: "Sterilize two trays with tighter timing.",
+          tip: "Both lanes drift upward faster now. Bring one into the band, then feather the other with short HEAT/BLEED pulses.",
+          lanes: 2,
+          traysTarget: 4,
+          safeMin: 58,
+          safeMax: 80,
+          sterilizeRate: 21,
+          coolRate: 7,
+          startPressure: 36,
+          baseDrift: 6.2,
+          waveAmp: 3.5,
+          waveFreq: 0.45,
+          dryingTimer: 0,
+          sentries: [],
+          noiseMax: 100,
+          stations: 0,
+          requireSimultaneous: false,
+          tags: ["Dual Lane", "Tighter Band"]
+        }
+      ]
+    },
+    {
+      id: 3,
+      title: "LEVEL 3 â€“ Drying Lime Pressure",
+      phases: [
+        {
+          id: 5,
+          title: "Phase 5: Drying Lime Plaster",
+          goal: "Manage pressure while lime plaster dries.",
+          tip: "Fresh lime plaster dries continuously â€” watch the LIME timer at the top and the cracks creeping around the frame.",
+          lanes: 1,
+          traysTarget: 2,
+          safeMin: 56,
+          safeMax: 82,
+          sterilizeRate: 20,
+          coolRate: 5,
+          startPressure: 40,
+          baseDrift: 5.5,
+          waveAmp: 3,
+          waveFreq: 0.4,
+          dryingTimer: 48,
+          sentries: [],
+          noiseMax: 100,
+          stations: 0,
+          requireSimultaneous: false,
+          tags: ["Lime Timer", "1 Lane"]
+        },
+        {
+          id: 6,
+          title: "Phase 6: Beat the Drying Timer",
+          goal: "Complete cycles before the drying timer expires.",
+          tip: "Keep both lanes sterilizing at the same time to finish before the plaster cures solid.",
+          lanes: 2,
+          traysTarget: 4,
+          safeMin: 56,
+          safeMax: 82,
+          sterilizeRate: 20,
+          coolRate: 6,
+          startPressure: 42,
+          baseDrift: 6.0,
+          waveAmp: 4,
+          waveFreq: 0.45,
+          dryingTimer: 52,
+          sentries: [],
+          noiseMax: 100,
+          stations: 0,
+          requireSimultaneous: false,
+          tags: ["Lime Timer", "Dual Lane"]
+        }
+      ]
+    },
+    {
+      id: 4,
+      title: "LEVEL 4 â€“ Sentry Silence",
+      phases: [
+        {
+          id: 7,
+          title: "Phase 7: Sentry Movement Patterns",
+          goal: "Learn sentry movement patterns.",
+          tip: "The brass sentry sweeps overhead with a listening cone. Quick VENT releases loud sound ripples â€” use quiet BLEED when it glides nearby.",
+          lanes: 1,
+          traysTarget: 2,
+          safeMin: 54,
+          safeMax: 84,
+          sterilizeRate: 19,
+          coolRate: 4,
+          startPressure: 34,
+          baseDrift: 4.5,
+          waveAmp: 2,
+          waveFreq: 0.35,
+          dryingTimer: 0,
+          sentries: [{ speed: 0.22, range: 0.26, phaseOffset: 0.0, yRatio: 0.14 }],
+          noiseMax: 100,
+          stations: 0,
+          requireSimultaneous: false,
+          tags: ["Sentry Patrol", "Stealth"]
+        },
+        {
+          id: 8,
+          title: "Phase 8: Avoid Noise Alerts",
+          goal: "Operate the autoclave while avoiding noise alerts.",
+          tip: "Over-pressurizing rattles the hull loudly! Stay inside the green band and time any VENT bursts when the sentry is at the far side.",
+          lanes: 2,
+          traysTarget: 3,
+          safeMin: 57,
+          safeMax: 81,
+          sterilizeRate: 19,
+          coolRate: 5,
+          startPressure: 38,
+          baseDrift: 5.8,
+          waveAmp: 3,
+          waveFreq: 0.42,
+          dryingTimer: 0,
+          sentries: [{ speed: 0.30, range: 0.27, phaseOffset: 0.3, yRatio: 0.14 }],
+          noiseMax: 90,
+          stations: 0,
+          requireSimultaneous: false,
+          tags: ["Sentry Patrol", "Noise Limit"]
+        }
+      ]
+    },
+    {
+      id: 5,
+      title: "LEVEL 5 â€“ Mosaic Network",
+      phases: [
+        {
+          id: 9,
+          title: "Phase 9: Pressure Control Stations",
+          goal: "Activate multiple pressure control stations.",
+          tip: "Click the glowing brass mosaic stations connected to the pipes. Active stations calm pressure drift and accelerate sterilization!",
+          lanes: 2,
+          traysTarget: 3,
+          safeMin: 55,
+          safeMax: 83,
+          sterilizeRate: 16,
+          coolRate: 5,
+          startPressure: 35,
+          baseDrift: 7.5,
+          waveAmp: 3,
+          waveFreq: 0.38,
+          dryingTimer: 0,
+          sentries: [],
+          noiseMax: 100,
+          stations: 2,
+          stationDecay: 0,
+          requireSimultaneous: false,
+          tags: ["Network", "2 Stations"]
+        },
+        {
+          id: 10,
+          title: "Phase 10: Balance Three Sealed Trays",
+          goal: "Balance three sealed trays across the network.",
+          tip: "Use Q/W/E (heat), A/S/D (bleed), Z/X/C (vent) or click directly. Keep all three stations lit to steady the triple-lane manifold.",
+          lanes: 3,
+          traysTarget: 3,
+          safeMin: 56,
+          safeMax: 83,
+          sterilizeRate: 17,
+          coolRate: 5,
+          startPressure: 36,
+          baseDrift: 6.5,
+          waveAmp: 3.5,
+          waveFreq: 0.4,
+          dryingTimer: 0,
+          sentries: [],
+          noiseMax: 100,
+          stations: 3,
+          stationDecay: 0,
+          requireSimultaneous: false,
+          tags: ["Network", "3 Lanes"]
+        }
+      ]
+    },
+    {
+      id: 6,
+      title: "LEVEL 6 â€“ Advanced Pressure Control",
+      phases: [
+        {
+          id: 11,
+          title: "Phase 11: Changing Pressure Conditions",
+          goal: "Handle changing pressure conditions.",
+          tip: "Kiln surges and drafts now shift the safe green band up and down! Follow the moving band carefully.",
+          lanes: 2,
+          traysTarget: 4,
+          safeMin: 55,
+          safeMax: 80,
+          sterilizeRate: 19,
+          coolRate: 6,
+          startPressure: 44,
+          baseDrift: 5.5,
+          waveAmp: 7.5,
+          waveFreq: 0.6,
+          shiftingBand: true,
+          bandShiftAmp: 12,
+          bandShiftFreq: 0.32,
+          dryingTimer: 0,
+          sentries: [],
+          noiseMax: 100,
+          stations: 0,
+          requireSimultaneous: false,
+          tags: ["Dynamic Band", "Surges"]
+        },
+        {
+          id: 12,
+          title: "Phase 12: Simultaneous Cycles",
+          goal: "Complete simultaneous sterilization cycles.",
+          tip: "Both trays must remain inside the green safe band together to advance the shared seal lock!",
+          lanes: 2,
+          traysTarget: 2,
+          safeMin: 54,
+          safeMax: 82,
+          sterilizeRate: 21,
+          coolRate: 5,
+          startPressure: 46,
+          baseDrift: 5.0,
+          waveAmp: 5.5,
+          waveFreq: 0.5,
+          shiftingBand: true,
+          bandShiftAmp: 8,
+          bandShiftFreq: 0.25,
+          dryingTimer: 0,
+          sentries: [],
+          noiseMax: 100,
+          stations: 0,
+          requireSimultaneous: true,
+          tags: ["Simultaneous", "Dynamic Band"]
+        }
+      ]
+    },
+    {
+      id: 7,
+      title: "LEVEL 7 â€“ Sentry Patrol Challenge",
+      phases: [
+        {
+          id: 13,
+          title: "Phase 13: Multiple Sentry Zones",
+          goal: "Manage multiple sentry patrol zones.",
+          tip: "Two sentries cross the upper gallery out of phase. Watch for quiet gaps before bleeding or venting pressure.",
+          lanes: 2,
+          traysTarget: 4,
+          safeMin: 56,
+          safeMax: 82,
+          sterilizeRate: 19,
+          coolRate: 6,
+          startPressure: 40,
+          baseDrift: 6.2,
+          waveAmp: 4,
+          waveFreq: 0.45,
+          dryingTimer: 0,
+          sentries: [
+            { speed: 0.28, range: 0.23, phaseOffset: 0.0, yRatio: 0.12 },
+            { speed: 0.34, range: 0.22, phaseOffset: 2.8, yRatio: 0.17 }
+          ],
+          noiseMax: 88,
+          stations: 0,
+          requireSimultaneous: false,
+          tags: ["2 Sentries", "Stealth"]
+        },
+        {
+          id: 14,
+          title: "Phase 14: Limited Noise Tolerance",
+          goal: "Complete cycles with limited noise tolerance.",
+          tip: "Noise alerts rise much faster here. Favor short quiet BLEED taps and never let pressure hit the red ceiling.",
+          lanes: 3,
+          traysTarget: 4,
+          safeMin: 56,
+          safeMax: 82,
+          sterilizeRate: 20,
+          coolRate: 5,
+          startPressure: 44,
+          baseDrift: 5.5,
+          waveAmp: 3.5,
+          waveFreq: 0.42,
+          dryingTimer: 0,
+          sentries: [
+            { speed: 0.32, range: 0.25, phaseOffset: 0.5, yRatio: 0.12 },
+            { speed: 0.38, range: 0.23, phaseOffset: 3.2, yRatio: 0.17 }
+          ],
+          noiseMax: 70,
+          stations: 0,
+          requireSimultaneous: false,
+          tags: ["Strict Noise", "3 Lanes"]
+        }
+      ]
+    },
+    {
+      id: 8,
+      title: "LEVEL 8 â€“ Rapid Drying Crisis",
+      phases: [
+        {
+          id: 15,
+          title: "Phase 15: Faster Lime Drying",
+          goal: "Handle faster lime-plaster drying.",
+          tip: "Warm kiln drafts speed up plaster curing. Keep pressure centered and maintain steady sterilization with minimal cooling.",
+          lanes: 2,
+          traysTarget: 4,
+          safeMin: 56,
+          safeMax: 82,
+          sterilizeRate: 23,
+          coolRate: 7,
+          startPressure: 48,
+          baseDrift: 7.2,
+          waveAmp: 6,
+          waveFreq: 0.58,
+          dryingTimer: 40,
+          sentries: [],
+          noiseMax: 100,
+          stations: 0,
+          requireSimultaneous: false,
+          tags: ["Rapid Lime", "Surges"]
+        },
+        {
+          id: 16,
+          title: "Phase 16: Cycles Before Deadline",
+          goal: "Complete multiple cycles before the deadline.",
+          tip: "Three lanes under a tight lime clock! Cycle HEAT quickly at start so all three trays enter the green band together.",
+          lanes: 3,
+          traysTarget: 5,
+          safeMin: 55,
+          safeMax: 83,
+          sterilizeRate: 23,
+          coolRate: 7,
+          startPressure: 50,
+          baseDrift: 6.5,
+          waveAmp: 5,
+          waveFreq: 0.5,
+          dryingTimer: 52,
+          sentries: [],
+          noiseMax: 100,
+          stations: 0,
+          requireSimultaneous: false,
+          tags: ["Rapid Lime", "3 Lanes"]
+        }
+      ]
+    },
+    {
+      id: 9,
+      title: "LEVEL 9 â€“ Master Network",
+      phases: [
+        {
+          id: 17,
+          title: "Phase 17: Lanes & Pressure Stations",
+          goal: "Control multiple lanes and pressure stations.",
+          tip: "Stations gradually trip offline during heavy drift. Click them to re-engage the brass network and steady the lanes.",
+          lanes: 3,
+          traysTarget: 5,
+          safeMin: 56,
+          safeMax: 82,
+          sterilizeRate: 19,
+          coolRate: 6,
+          startPressure: 46,
+          baseDrift: 7.8,
+          waveAmp: 5.5,
+          waveFreq: 0.52,
+          dryingTimer: 0,
+          sentries: [],
+          noiseMax: 100,
+          stations: 3,
+          stationDecay: 16,
+          requireSimultaneous: false,
+          tags: ["Network", "3 Lanes", "Tripping"]
+        },
+        {
+          id: 18,
+          title: "Phase 18: Sentries, Timers & Trays",
+          goal: "Manage sentries, timers and trays together.",
+          tip: "Keep stations lit to quiet steam, watch the lime plaster countdown, and balance all three trays around patrolling sentries.",
+          lanes: 3,
+          traysTarget: 5,
+          safeMin: 56,
+          safeMax: 82,
+          sterilizeRate: 21,
+          coolRate: 6,
+          startPressure: 48,
+          baseDrift: 6.8,
+          waveAmp: 5,
+          waveFreq: 0.5,
+          dryingTimer: 66,
+          sentries: [
+            { speed: 0.28, range: 0.23, phaseOffset: 0.2, yRatio: 0.13 },
+            { speed: 0.35, range: 0.22, phaseOffset: 3.1, yRatio: 0.17 }
+          ],
+          noiseMax: 85,
+          stations: 3,
+          stationDecay: 20,
+          requireSimultaneous: false,
+          tags: ["Network", "Lime", "Sentries"]
+        }
+      ]
+    },
+    {
+      id: 10,
+      title: "LEVEL 10 â€“ Fresco Autoclave Grand Finale",
+      phases: [
+        {
+          id: 19,
+          title: "Phase 19: Multi-Tray Sterilization",
+          goal: "Complete a complex multi-tray sterilization challenge.",
+          tip: "Shifting safe bands, tripping mosaic stations, drying lime, and dual sentries â€” stay calm and keep pulses crisp!",
+          lanes: 3,
+          traysTarget: 6,
+          safeMin: 55,
+          safeMax: 82,
+          sterilizeRate: 22,
+          coolRate: 7,
+          startPressure: 50,
+          baseDrift: 7.4,
+          waveAmp: 6.5,
+          waveFreq: 0.58,
+          shiftingBand: true,
+          bandShiftAmp: 9,
+          bandShiftFreq: 0.28,
+          dryingTimer: 72,
+          sentries: [
+            { speed: 0.31, range: 0.23, phaseOffset: 0.0, yRatio: 0.12 },
+            { speed: 0.37, range: 0.22, phaseOffset: 2.9, yRatio: 0.17 }
+          ],
+          noiseMax: 82,
+          stations: 3,
+          stationDecay: 18,
+          requireSimultaneous: false,
+          tags: ["Finale", "All Systems"]
+        },
+        {
+          id: 20,
+          title: "Phase 20: Final Master Challenge",
+          goal: "Final master challenge combining all mechanics.",
+          tip: "The Grand Master Fresco Seal! Simultaneous locking is active whenever all 3 lanes hold the shifting band together. Keep stations lit and sentries calm!",
+          lanes: 3,
+          traysTarget: 3,
+          safeMin: 54,
+          safeMax: 83,
+          sterilizeRate: 20,
+          coolRate: 6,
+          startPressure: 52,
+          baseDrift: 7.8,
+          waveAmp: 7.0,
+          waveFreq: 0.6,
+          shiftingBand: true,
+          bandShiftAmp: 10,
+          bandShiftFreq: 0.3,
+          dryingTimer: 80,
+          sentries: [
+            { speed: 0.34, range: 0.24, phaseOffset: 0.4, yRatio: 0.12 },
+            { speed: 0.40, range: 0.22, phaseOffset: 3.3, yRatio: 0.17 }
+          ],
+          noiseMax: 78,
+          stations: 3,
+          stationDecay: 17,
+          requireSimultaneous: true,
+          tags: ["Master", "Simultaneous", "All Systems"]
+        }
+      ]
+    }
+  ];
 
+  // Flatten helper
   const FLAT_PHASES = [];
   LEVELS.forEach((level) => {
     level.phases.forEach((phase) => {
@@ -1028,7 +945,7 @@
 
   function updateHud() {
     if (!currentPhase) return;
-    elPhaseLabel.textContent = `L${currentPhase.levelId} · ${currentPhase.title}`;
+    elPhaseLabel.textContent = `L${currentPhase.levelId} Â· ${currentPhase.title}`;
     if (!sim) {
       elValTrays.textContent = `0 / ${currentPhase.traysTarget}`;
       return;
@@ -1145,7 +1062,7 @@
       currentPhase.id === 20 ? "GRAND FINALE COMPLETE!" : currentPhase.levelTitle;
     document.getElementById("win-title").textContent = currentPhase.title;
     document.getElementById("win-seals").textContent =
-      "✦ ".repeat(seals).trim() + (seals < 3 ? " " + "✧ ".repeat(3 - seals).trim() : "");
+      "âœ¦ ".repeat(seals).trim() + (seals < 3 ? " " + "âœ§ ".repeat(3 - seals).trim() : "");
     document.getElementById("win-time").textContent = `${sim.time.toFixed(1)}s`;
     document.getElementById("win-noise").textContent = `${Math.round(sim.peakNoise)}%`;
     document.getElementById("win-stress").textContent = `${Math.round(sim.peakStress)}%`;
@@ -1184,7 +1101,7 @@
         const btn = document.createElement("button");
         btn.className = "phase-btn" + (p.id === currentPhase.id ? " active" : "");
         const count = save.seals[p.id] || 0;
-        const sealsStr = count > 0 ? "✦".repeat(count) + "✧".repeat(3 - count) : "—";
+        const sealsStr = count > 0 ? "âœ¦".repeat(count) + "âœ§".repeat(3 - count) : "â€”";
         btn.innerHTML = `
           <div class="phase-btn-left">
             <span class="phase-btn-num">PHASE ${p.id}</span>
@@ -1913,12 +1830,12 @@
     ctx.font = "bold 12px 'Segoe UI', system-ui, sans-serif";
     ctx.textAlign = "center";
     const statusLabel = lane.stampTimer > 0
-      ? "SEALED ✦"
+      ? "SEALED âœ¦"
       : lane.inBand
       ? `STERILIZING ${Math.round(lane.progress)}%`
       : p.requireSimultaneous
       ? `SYNC LOCK ${Math.round(lane.progress)}%`
-      : `HOLD IN GREEN · ${Math.round(lane.progress)}%`;
+      : `HOLD IN GREEN Â· ${Math.round(lane.progress)}%`;
     ctx.fillText(statusLabel, rect.x + rect.w / 2, trayY + trayH / 2 + 2);
 
     // Hull stress bar (appears above tray when stressed)
